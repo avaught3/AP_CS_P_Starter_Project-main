@@ -1,5 +1,6 @@
 using System;
 using NUnit.Framework;
+using UnityEditor.ShaderGraph;
 using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -124,7 +125,6 @@ StatManager manager;
             cooldown = 0.5f;
         }
 
-
          UpdateAnimation();
    
     }
@@ -151,6 +151,7 @@ StatManager manager;
         {
             maxJumps = 2;
             jumpsRemaining=maxJumps;
+           //figure out how to make cooldown work
             cooldown-= Time.deltaTime;
             cooldown = 60f;
             if (cooldown <=0)
@@ -159,9 +160,24 @@ StatManager manager;
             }
            
         }
+        
+        if(other.CompareTag("Ladder"))
+        {
+            isPlatformer = false;
+            body.gravityScale = 0;
+        }
+    
+    }
+private void OnTriggerExit2D(Collider2D other)
+    {
+         if(other.CompareTag("Ladder"))
+         {
+          isPlatformer = true;
+          body.gravityScale = 1;
+         }
     }
 
-    void UpdateAnimation()
+void UpdateAnimation()
     {
         bool isMoving = xvector !=0 || yvector !=0;
         anim.SetBool("IsWalking", isMoving);
@@ -208,6 +224,8 @@ StatManager manager;
             collision.gameObject.GetComponent<Platform>().isOn = true;
             jumpsRemaining = maxJumps; 
         }
+
+        
     }
   
 
