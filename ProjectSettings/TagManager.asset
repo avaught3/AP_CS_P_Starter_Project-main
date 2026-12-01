@@ -15,6 +15,8 @@ TagManager:
   - Fireball
   - Platform
   - Boots
+  - Ladder
+  - coinText
   layers:
   - Default
   - TransparentFX

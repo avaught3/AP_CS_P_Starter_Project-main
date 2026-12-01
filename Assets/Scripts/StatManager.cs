@@ -4,6 +4,7 @@ public class StatManager : MonoBehaviour
 {
 public int health;
 public int coins;
+ //figure how to make health be seven at start
 
 public static StatManager original;
 [SerializeField]TextMeshProUGUI coinText;
@@ -22,6 +23,7 @@ void Awake()
 
 void Start()
     {
+        
         coinText.text = "Coins: " +coins;
        healthText.text = "Health: " +health;
     }
@@ -41,7 +43,7 @@ void Start()
          
             healthText.text = "Health: " +health;
      
-        //print("you have " +health + " health");
+        print("Health: " +health);
       
         Debug.Log("Health: " + health);
 
@@ -49,7 +51,25 @@ void Start()
         {
             Debug.Log("PLayer died.");
         }
-
     }
+
+     public void TakeDamage(int amount)
+    {
+       
+        health = health - amount;
+
+            healthText.text = "Health " +health;
+
+         Debug.Log("Health: " + health);
+         print("Health: " +health);
+
+        if (health <=0)
+        {
+            Debug.Log("Player died.");
+            return;
+        }
+    
+    }
+
  
 }

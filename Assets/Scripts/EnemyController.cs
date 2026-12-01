@@ -16,11 +16,25 @@ public class EnemyController : MonoBehaviour
    [SerializeField] private List<Transform> targetTransforms = new List<Transform>();
    int patrolNumber = 0;
    [SerializeField]  private int health = 5;
+   bool isPlatformer = false;
+   private Rigidbody2D body;
     
     public void Start()
     {
+       body = GetComponent<Rigidbody2D>();
          target = targetTransforms[0];
            target_position = target.position;
+           Scene currentScene = SceneManager.GetActiveScene();
+       if(currentScene.name == "Overworld")
+        {
+            isPlatformer = false;
+            body.gravityScale = 0;
+        }
+       else
+        {
+            isPlatformer = true;
+            body.gravityScale =1;
+        }
     }
 
     public void Update()

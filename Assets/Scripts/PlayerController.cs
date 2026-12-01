@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
+
 public class PlayerController : MonoBehaviour
 {
     private static readonly int WalkDirHash = Animator.StringToHash("WalkDir");
@@ -36,6 +37,7 @@ bool onGround = true;
 StatManager manager;
 
 
+
     private void Start()
     {
         manager = FindAnyObjectByType<StatManager>();
@@ -43,6 +45,7 @@ StatManager manager;
         renderer = GetComponentInChildren<SpriteRenderer>();
        body = GetComponent<Rigidbody2D>();
         cooldown = maxCooldown;
+   
        Scene currentScene = SceneManager.GetActiveScene();
        if(currentScene.name == "Overworld")
         {
@@ -136,7 +139,7 @@ StatManager manager;
             Destroy(other.gameObject);
            manager.coins +=1;
            print("you have" + manager.coins + "coins");
-            ChangeCoins(1);
+            manager.ChangeCoins(1);
         }
        
         if (other.CompareTag("HealthPotion"))
@@ -144,6 +147,7 @@ StatManager manager;
             health += 1;
             Destroy(other.gameObject);
           manager.health +=1;
+          manager.ChangeHealth(1);
           print("you have" + manager.health + "health");
         }
        
@@ -160,12 +164,23 @@ StatManager manager;
             }
            
         }
-        
+        //attach artwork to ladder prefab
         if(other.CompareTag("Ladder"))
         {
             isPlatformer = false;
             body.gravityScale = 0;
         }
+         
+          if (other.CompareTag("Spikes"))
+        {
+            manager.TakeDamage(1);
+        }
+       
+         if (other.CompareTag("E_Fireball"))
+        {
+            manager.TakeDamage(2);
+        }
+
     
     }
 private void OnTriggerExit2D(Collider2D other)
@@ -207,10 +222,6 @@ void UpdateAnimation()
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Spikes"))
-        {
-            TakeDamage(1);
-        }
      
         if(collision.gameObject.CompareTag("Ground"))
         {
@@ -229,24 +240,25 @@ void UpdateAnimation()
     }
   
 
-    private void TakeDamage(int amount)
+    public void TakeDamage(int amount)
     {
        
         health = health - amount;
-         Debug.Log("Health " + health);
+         Debug.Log("Health: " + health);
+         print("you have" +health);
+
         if (health <=0)
         {
             Debug.Log("Player died.");
-        }
-          if (health <=0)
-        {
             return;
         }
+    
     }
 
     public void ChangeCoins(int amount)
     {
-      coins = coins+amount;
+     // coins = coins+amount;
+      
            
            //print("you have 'Coins:' +coins");  
     }
