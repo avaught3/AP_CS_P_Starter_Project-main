@@ -1,8 +1,11 @@
 using UnityEngine;
 using TMPro;
+using System.Numerics;
+using System.Linq.Expressions;
 public class StatManager : MonoBehaviour
 {
 public int health;
+
 public int coins;
  //figure how to make health be seven at start
 
@@ -43,14 +46,14 @@ void Start()
          
             healthText.text = "Health: " +health;
      
-        print("Health: " +health);
+        //print("Health: " +health);
       
-        Debug.Log("Health: " + health);
+     //   Debug.Log("Health: " + health);
 
-        if (health <=0)
-        {
-            Debug.Log("PLayer died.");
-        }
+        //if (health <=0)
+       // {
+           // Debug.Log("PLayer died.");
+      //  }
     }
 
      public void TakeDamage(int amount)
@@ -60,16 +63,21 @@ void Start()
 
             healthText.text = "Health " +health;
 
-         Debug.Log("Health: " + health);
-         print("Health: " +health);
+         //Debug.Log("Health: " + health);
+         //print("Health: " +health);
 
         if (health <=0)
         {
             Debug.Log("Player died.");
-            return;
+            Die();
         }
-    
     }
 
+    void Die()
+    {
+
+        //currentScene;
+        //figure out how to reload the scence when you die
+    }
  
 }

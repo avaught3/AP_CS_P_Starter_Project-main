@@ -4,6 +4,8 @@ using UnityEditor.ShaderGraph;
 using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 
@@ -18,7 +20,7 @@ public class PlayerController : MonoBehaviour
      private Animator anim;
     private SpriteRenderer renderer;
   [SerializeField]  private int coins;
-  [SerializeField]  private int health = 7;
+  [SerializeField]  private int health = 10;
 private Rigidbody2D body;
 private float cooldown = 0f;
 private float maxCooldown = 1.5f;
@@ -134,25 +136,25 @@ StatManager manager;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Coin"))
+        if(other.CompareTag("Coin"))
         {
             Destroy(other.gameObject);
-           manager.coins +=1;
+           //manager.coins +=1;
            print("you have" + manager.coins + "coins");
             manager.ChangeCoins(1);
         }
        
-        if (other.CompareTag("HealthPotion"))
+       if(other.CompareTag("HealthPotion"))
         {
-            health += 1;
             Destroy(other.gameObject);
-          manager.health +=1;
-          manager.ChangeHealth(1);
+          //manager.health +=1;
           print("you have" + manager.health + "health");
+            manager.ChangeHealth(1);
         }
        
        if(other.CompareTag("Boots"))
         {
+            Destroy(other.gameObject);
             maxJumps = 2;
             jumpsRemaining=maxJumps;
            //figure out how to make cooldown work
@@ -281,7 +283,8 @@ void UpdateAnimation()
     void Die()
     {
         print("You died.");
-        //reload scence
+        //currentScene;
+        //figure out how to reload the scence when you die
     }
 
     private void Shoot()

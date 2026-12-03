@@ -750,6 +750,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: HealthPotion
       objectReference: {fileID: 0}
+    - target: {fileID: 3610657821140628599, guid: 19516af4e86404e4c831d843e5ab4e75, type: 3}
+      propertyPath: m_Size.x
+      value: 0.19
+      objectReference: {fileID: 0}
+    - target: {fileID: 3610657821140628599, guid: 19516af4e86404e4c831d843e5ab4e75, type: 3}
+      propertyPath: m_Size.y
+      value: 0.27
+      objectReference: {fileID: 0}
+    - target: {fileID: 3610657821140628599, guid: 19516af4e86404e4c831d843e5ab4e75, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -6054827209497762480, guid: 5315f264e84444508b8749c8a729453e, type: 3}
+    - target: {fileID: 3610657821140628599, guid: 19516af4e86404e4c831d843e5ab4e75, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6762661242697464952, guid: 19516af4e86404e4c831d843e5ab4e75, type: 3}
       propertyPath: m_LocalPosition.x
       value: 61.130215
@@ -2052,6 +2068,22 @@ PrefabInstance:
     - target: {fileID: 1962107723975536492, guid: 19516af4e86404e4c831d843e5ab4e75, type: 3}
       propertyPath: m_Name
       value: HealthPotion (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3610657821140628599, guid: 19516af4e86404e4c831d843e5ab4e75, type: 3}
+      propertyPath: m_Size.x
+      value: 0.19
+      objectReference: {fileID: 0}
+    - target: {fileID: 3610657821140628599, guid: 19516af4e86404e4c831d843e5ab4e75, type: 3}
+      propertyPath: m_Size.y
+      value: 0.27
+      objectReference: {fileID: 0}
+    - target: {fileID: 3610657821140628599, guid: 19516af4e86404e4c831d843e5ab4e75, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -6054827209497762480, guid: 5315f264e84444508b8749c8a729453e, type: 3}
+    - target: {fileID: 3610657821140628599, guid: 19516af4e86404e4c831d843e5ab4e75, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6762661242697464952, guid: 19516af4e86404e4c831d843e5ab4e75, type: 3}
       propertyPath: m_LocalPosition.x
