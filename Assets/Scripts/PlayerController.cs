@@ -57,7 +57,7 @@ StatManager manager;
        else
         {
             isPlatformer = true;
-            body.gravityScale =1;
+            body.gravityScale =2;
         }
     }
 
@@ -283,6 +283,7 @@ void UpdateAnimation()
     void Die()
     {
         print("You died.");
+        return;
         //currentScene;
         //figure out how to reload the scence when you die
     }
@@ -296,5 +297,5 @@ void UpdateAnimation()
         projectile.SetDirection(facing);
    
     }
-    
 }
+    

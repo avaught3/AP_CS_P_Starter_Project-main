@@ -75,6 +75,7 @@ void Start()
 
     void Die()
     {
+        return;
 
         //currentScene;
         //figure out how to reload the scence when you die

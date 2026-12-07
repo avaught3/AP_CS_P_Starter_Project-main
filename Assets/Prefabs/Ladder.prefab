@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7838730373314481010}
   - component: {fileID: -8636901779639257940}
   - component: {fileID: 1290535738377531856}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Ladder
   m_TagString: Ladder
   m_Icon: {fileID: 0}
