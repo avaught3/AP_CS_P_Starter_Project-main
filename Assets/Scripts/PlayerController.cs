@@ -20,7 +20,7 @@ public class PlayerController : MonoBehaviour
      private Animator anim;
     private SpriteRenderer renderer;
   [SerializeField]  private int coins;
-  [SerializeField]  private int health = 10;
+  [SerializeField]  public int health = 10;
 private Rigidbody2D body;
 private float cooldown = 0f;
 private float maxCooldown = 1.5f;
@@ -28,7 +28,6 @@ private bool inRange = false;
 Transform target;
 String facing;
 [SerializeField] GameObject attack_box;
-
 [SerializeField] private GameObject projectile_prefab;
 GameObject currentEnemy;
 [SerializeField] float jumpforce;
@@ -37,7 +36,6 @@ int jumpsRemaining =1;
 int maxJumps =1;
 bool onGround = true;
 StatManager manager;
-
 
 
     private void Start()
@@ -54,18 +52,18 @@ StatManager manager;
             isPlatformer = false;
             body.gravityScale = 0;
         }
+       
        else
         {
             isPlatformer = true;
-            body.gravityScale =2;
+            body.gravityScale = 2;
         }
     }
 
     private void Update()
     {
-       //get input
+    
        xdirection = Input.GetAxis("Horizontal");
-       //create vector
        xvector = xdirection * speed;
        
        //move by vector amount
@@ -80,57 +78,76 @@ StatManager manager;
             attack_box.transform.position = transform.position + new Vector3(-0.5f,0.5f,0);
         }
         
-       if(!isPlatformer)
+        
+        if(!isPlatformer)
        {
         ydirection = Input.GetAxis("Vertical");
         yvector = ydirection * speed;
+       
         if (ydirection>0)
         {
             facing = "Up";
             attack_box.transform.position = transform.position + new Vector3(0,1,0);
         }
+       
         else if (ydirection<0)
         {
             facing = "Down";
             attack_box.transform.position = transform.position + new Vector3(0,0,0);
         }
-        body.linearVelocity = new Vector2(xvector, yvector);
+            body.linearVelocity = new Vector2(xvector, yvector);
        }
-       else
+
+        else
         {
             if(Input.GetKeyDown(KeyCode.J) && jumpsRemaining>=1)
             {
                 yvector = jumpforce;
                 body.AddForceY(jumpforce, ForceMode2D.Impulse);
-
                 jumpsRemaining -=1;
-            
+                
             }
-
-             body.linearVelocityX = xvector;
-        }
-     
-       if (Input.GetKeyDown(KeyCode.LeftShift))
-        {
-            cooldown-= Time.deltaTime;
+            body.linearVelocityX = xvector;
         
-            if (cooldown <=0)
+             if (Input.GetKeyDown(KeyCode.Q))
             {
-                Shoot();
+                print("fireball attack");
+                 cooldown-= Time.deltaTime;
+        
+                 if (cooldown <=0)
+                      {
+                          Shoot();
 
-                cooldown = maxCooldown;
-            }
-        } 
+                        cooldown = maxCooldown;
+                      }
+            } 
 
+            if (Input.GetKeyDown(KeyCode.E))
+             {
+                 print("tried to attack");
+                 currentEnemy.GetComponent<EnemyController>().ChangeHealth(-1);
+                 cooldown = 0.5f;
+             }
+       }
 
-       if (Input.GetKeyDown(KeyCode.E))
+       if(!isPlatformer)
         {
-            print("tried to attack");
-            currentEnemy.GetComponent<EnemyController>().ChangeHealth(-1);
-            cooldown = 0.5f;
-        }
+            if (Input.GetKeyDown(KeyCode.Q))
+            {
+                print("fireball attack");
+                Shoot();
+                 cooldown-= Time.deltaTime;
+        
+                 if (cooldown <=0)
+                      {
+                          Shoot();
 
+                        cooldown = maxCooldown;
+                      }
+            } 
+        }
          UpdateAnimation();
+        
    
     }
 
@@ -139,7 +156,6 @@ StatManager manager;
         if(other.CompareTag("Coin"))
         {
             Destroy(other.gameObject);
-           //manager.coins +=1;
            print("you have" + manager.coins + "coins");
             manager.ChangeCoins(1);
         }
@@ -147,9 +163,8 @@ StatManager manager;
        if(other.CompareTag("HealthPotion"))
         {
             Destroy(other.gameObject);
-          //manager.health +=1;
           print("you have" + manager.health + "health");
-            manager.ChangeHealth(1);
+            manager.ChangeHealth(5);
         }
        
        if(other.CompareTag("Boots"))
@@ -157,28 +172,20 @@ StatManager manager;
             Destroy(other.gameObject);
             maxJumps = 2;
             jumpsRemaining=maxJumps;
-           //figure out how to make cooldown work
-            cooldown-= Time.deltaTime;
-            cooldown = 60f;
-            if (cooldown <=0)
-            {
-                maxJumps = 1;
-            }
-           
         }
-        //attach artwork to ladder prefab
+  
         if(other.CompareTag("Ladder"))
         {
             isPlatformer = false;
             body.gravityScale = 0;
         }
          
-          if (other.CompareTag("Spikes"))
+        if (other.CompareTag("Spikes"))
         {
             manager.TakeDamage(1);
         }
        
-         if (other.CompareTag("E_Fireball"))
+        if (other.CompareTag("E_Fireball"))
         {
             manager.TakeDamage(2);
         }
@@ -190,7 +197,7 @@ private void OnTriggerExit2D(Collider2D other)
          if(other.CompareTag("Ladder"))
          {
           isPlatformer = true;
-          body.gravityScale = 1;
+          body.gravityScale = 2;
          }
     }
 
@@ -211,10 +218,12 @@ void UpdateAnimation()
                 renderer.flipX = true;
             }
         }
+       
         else if (yvector > 0)
         {
             anim.SetInteger("WalkDir", 0);
         }
+       
         else if (yvector < 0)
         {
             anim.SetInteger("WalkDir", 2);
@@ -224,7 +233,6 @@ void UpdateAnimation()
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-     
         if(collision.gameObject.CompareTag("Ground"))
         {
             jumpsRemaining = maxJumps;
@@ -237,14 +245,11 @@ void UpdateAnimation()
             collision.gameObject.GetComponent<Platform>().isOn = true;
             jumpsRemaining = maxJumps; 
         }
-
-        
     }
   
 
     public void TakeDamage(int amount)
     {
-       
         health = health - amount;
          Debug.Log("Health: " + health);
          print("you have" +health);
@@ -259,15 +264,10 @@ void UpdateAnimation()
 
     public void ChangeCoins(int amount)
     {
-     // coins = coins+amount;
-      
-           
-           //print("you have 'Coins:' +coins");  
     }
     
     public void ChangeHealth(int amount)
     {
-     
             print("you have " +health + " health");
              health = health + amount;
       
@@ -276,26 +276,17 @@ void UpdateAnimation()
         if (health <=0)
         {
             Debug.Log("PLayer died.");
+            manager.ResetScene();
         }
-
     }
-
-    void Die()
+    public void Shoot()
     {
-        print("You died.");
-        return;
-        //currentScene;
-        //figure out how to reload the scence when you die
-    }
-
-    private void Shoot()
-    {
+        print("shoot fireball");
         cooldown = maxCooldown;
          GameObject Fireball = Instantiate(projectile_prefab, transform.position, Quaternion.identity);
 
         PlayerProjectile projectile= Fireball.GetComponent<PlayerProjectile>();
         projectile.SetDirection(facing);
-   
     }
 }
     

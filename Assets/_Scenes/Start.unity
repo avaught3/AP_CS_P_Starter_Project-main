@@ -149,6 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatManager
   health: 0
+  Maxhealth: 10
   coins: 0
   coinText: {fileID: 1040466438}
   healthText: {fileID: 1700645795}

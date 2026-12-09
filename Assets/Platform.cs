@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 public class Platform : MonoBehaviour
 {
-    float speed=1;
+    float speed=2;
     [SerializeField] private List<Transform> targetTransforms = new List<Transform>();
    int patrolNumber = 0;
  Vector3 target_position;

@@ -2,12 +2,14 @@ using UnityEngine;
 using TMPro;
 using System.Numerics;
 using System.Linq.Expressions;
+using UnityEngine.SceneManagement;
 public class StatManager : MonoBehaviour
 {
 public int health;
+public int Maxhealth = 10;
 
 public int coins;
- //figure how to make health be seven at start
+
 
 public static StatManager original;
 [SerializeField]TextMeshProUGUI coinText;
@@ -25,8 +27,8 @@ void Awake()
     }
 
 void Start()
-    {
-        
+    { 
+        health = Maxhealth;
         coinText.text = "Coins: " +coins;
        healthText.text = "Health: " +health;
     }
@@ -45,15 +47,6 @@ void Start()
          health = health + amount;
          
             healthText.text = "Health: " +health;
-     
-        //print("Health: " +health);
-      
-     //   Debug.Log("Health: " + health);
-
-        //if (health <=0)
-       // {
-           // Debug.Log("PLayer died.");
-      //  }
     }
 
      public void TakeDamage(int amount)
@@ -61,24 +54,22 @@ void Start()
        
         health = health - amount;
 
-            healthText.text = "Health " +health;
-
-         //Debug.Log("Health: " + health);
-         //print("Health: " +health);
+            healthText.text = "Health: " +health;
 
         if (health <=0)
         {
             Debug.Log("Player died.");
-            Die();
+            ResetScene();
         }
     }
 
-    void Die()
+    public void ResetScene()
     {
-        return;
-
-        //currentScene;
-        //figure out how to reload the scence when you die
+        health = Maxhealth;
+        coins = coins / 2;
+        coinText.text = "Coins: " + coins;
+       healthText.text = "Health: " +health;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
  
 }
