@@ -17,6 +17,7 @@ TagManager:
   - Boots
   - Ladder
   - coinText
+  - Boss
   layers:
   - Default
   - TransparentFX

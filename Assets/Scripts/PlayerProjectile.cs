@@ -4,9 +4,10 @@ using UnityEngine;
 public class PlayerProjectile : MonoBehaviour
 {
     float speed = 10;
-    Vector3 direction = new (1,0);
-    Vector3 target_position;
-    public Transform target; 
+    Vector3 direction;
+   // Vector3 direction = new (1,0);
+    //Vector3 transform.position;
+    //public Transform target; 
     private float cooldown = 1f;
 private float maxCooldown = 1.5f;
 

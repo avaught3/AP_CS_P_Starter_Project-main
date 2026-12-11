@@ -81,74 +81,56 @@ StatManager manager;
         
         if(!isPlatformer)
        {
-        ydirection = Input.GetAxis("Vertical");
-        yvector = ydirection * speed;
-       
-        if (ydirection>0)
-        {
-            facing = "Up";
-            attack_box.transform.position = transform.position + new Vector3(0,1,0);
-        }
-       
-        else if (ydirection<0)
-        {
-            facing = "Down";
-            attack_box.transform.position = transform.position + new Vector3(0,0,0);
-        }
+            ydirection = Input.GetAxis("Vertical");
+            yvector = ydirection * speed;
+        
+            if (ydirection>0)
+            {
+                facing = "Up";
+                attack_box.transform.position = transform.position + new Vector3(0,1,0);
+            }
+        
+            else if (ydirection<0)
+            {
+                facing = "Down";
+                attack_box.transform.position = transform.position + new Vector3(0,0,0);
+            }
+        
             body.linearVelocity = new Vector2(xvector, yvector);
        }
-
-        else
+        if(Input.GetKeyDown(KeyCode.J) && jumpsRemaining>=1)
         {
-            if(Input.GetKeyDown(KeyCode.J) && jumpsRemaining>=1)
-            {
                 yvector = jumpforce;
                 body.AddForceY(jumpforce, ForceMode2D.Impulse);
                 jumpsRemaining -=1;
                 
-            }
-            body.linearVelocityX = xvector;
+         }
         
-             if (Input.GetKeyDown(KeyCode.Q))
+        body.linearVelocityX = xvector;
+        cooldown-= Time.deltaTime;
+
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            print("fireball attack");
+                
+    
+            if (cooldown <=0)
             {
-                print("fireball attack");
-                 cooldown-= Time.deltaTime;
-        
-                 if (cooldown <=0)
-                      {
-                          Shoot();
+                Shoot();
 
-                        cooldown = maxCooldown;
-                      }
-            } 
+                cooldown = maxCooldown;
+            }
+        } 
 
-            if (Input.GetKeyDown(KeyCode.E))
-             {
+        if (Input.GetKeyDown(KeyCode.E))
+        {
                  print("tried to attack");
                  currentEnemy.GetComponent<EnemyController>().ChangeHealth(-1);
                  cooldown = 0.5f;
-             }
-       }
-
-       if(!isPlatformer)
-        {
-            if (Input.GetKeyDown(KeyCode.Q))
-            {
-                print("fireball attack");
-                Shoot();
-                 cooldown-= Time.deltaTime;
-        
-                 if (cooldown <=0)
-                      {
-                          Shoot();
-
-                        cooldown = maxCooldown;
-                      }
-            } 
         }
+
          UpdateAnimation();
         
-   
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -281,8 +263,8 @@ void UpdateAnimation()
     }
     public void Shoot()
     {
-        print("shoot fireball");
-        cooldown = maxCooldown;
+        
+        
          GameObject Fireball = Instantiate(projectile_prefab, transform.position, Quaternion.identity);
 
         PlayerProjectile projectile= Fireball.GetComponent<PlayerProjectile>();
